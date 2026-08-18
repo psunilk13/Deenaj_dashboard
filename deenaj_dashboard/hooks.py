@@ -8,25 +8,26 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "deenaj_dashboard",
-# 		"logo": "/assets/deenaj_dashboard/logo.png",
-# 		"title": "Deenaj Dashboard",
-# 		"route": "/deenaj_dashboard",
-# 		"has_permission": "deenaj_dashboard.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+ 	{
+ 		"name": "deenaj_dashboard",
+ 		"title": "Deenaj Dashboard",
+		"route": "/deenaj_dashboard",
+ 		"has_permission": "deenaj_dashboard.api.permission.has_app_permission"
+ 	}
+ ]
 
 # Includes in <head>
 # ------------------
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/deenaj_dashboard/css/deenaj_dashboard.css"
-# app_include_js = "/assets/deenaj_dashboard/js/deenaj_dashboard.js"
+app_include_js = [
+    "/assets/deenaj_dashboard/js/echarts.min.js"
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/deenaj_dashboard/css/deenaj_dashboard.css"
@@ -137,13 +138,16 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
+doc_events = {
 # 	"*": {
 # 		"on_update": "method",
 # 		"on_cancel": "method",
 # 		"on_trash": "method"
-# 	}
-# }
+# 	},
+    "Page": { 
+         "after_insert": "deenaj_dashboard.utils.create_page_py"
+     }
+ }
 
 # Scheduled Tasks
 # ---------------
