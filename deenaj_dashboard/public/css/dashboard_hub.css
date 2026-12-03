@@ -1,0 +1,289 @@
+/* ============================================================================
+   All Dashboards Hub Workspace — Fit-to-Page Tabbed Command Center
+   Scoped strictly to #dd-hub-root inside #page-Workspaces
+   ============================================================================ */
+
+#dd-hub-root {
+    width: 100%;
+    padding: 8px 14px 16px;
+    box-sizing: border-box;
+    background: var(--bg-color, #f8fafc);
+    min-height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dd-hub-header {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    padding: 10px 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.dd-hub-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dd-hub-brand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dd-hub-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-color, #0f172a);
+    line-height: 1.2;
+}
+
+.dd-hub-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.dd-hub-live-pill.paused {
+    background: #f1f5f9;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+.dd-hub-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: ddPulse 2s infinite;
+}
+
+.dd-hub-live-pill.paused .dd-hub-live-dot {
+    background: #94a3b8;
+    animation: none;
+}
+
+@keyframes ddPulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.dd-hub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.dd-hub-interval-select {
+    height: 28px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid var(--border-color, #cbd5e1);
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+.dd-hub-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    text-decoration: none;
+}
+
+.dd-hub-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.dd-hub-btn.primary {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}
+
+.dd-hub-btn.primary:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+/* Single Horizontal Compact Tab Bar */
+.dd-hub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.dd-hub-tab {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.dd-hub-tab:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.dd-hub-tab.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+}
+
+.dd-hub-tab-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dd-hub-tab-dot.prod { background: #0d9488; }
+.dd-hub-tab-dot.fin  { background: #2563eb; }
+.dd-hub-tab.active .dd-hub-tab-dot {
+    background: #38bdf8;
+}
+
+/* Stage Container — Fit to Page with compact spacing */
+.dd-hub-stage-wrap {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dd-hub-stage-body {
+    width: 100%;
+    flex: 1 1 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: calc(100vh - 178px);
+}
+
+/* Compact "Fit to Page" adjustments for hosted dashboards inside Hub */
+.dd-hub-stage-body .p1-wrap,
+.dd-hub-stage-body .cf-wrap,
+.dd-hub-stage-body .r2-wrap,
+.dd-hub-stage-body .p2-wrap,
+.dd-hub-stage-body .sd2-wrap {
+    padding: 12px 16px 18px !important;
+}
+
+.dd-hub-stage-body .p1-head,
+.dd-hub-stage-body .cf-head,
+.dd-hub-stage-body .r2-head,
+.dd-hub-stage-body .p2-head,
+.dd-hub-stage-body .sd2-head {
+    margin-bottom: 12px !important;
+}
+
+.dd-hub-stage-body .p1-title,
+.dd-hub-stage-body .cf-title,
+.dd-hub-stage-body .r2-title,
+.dd-hub-stage-body .p2-title,
+.dd-hub-stage-body .sd2-title {
+    font-size: 18px !important;
+}
+
+.dd-hub-stage-body .p1-charts-grid,
+.dd-hub-stage-body .cf-charts-grid,
+.dd-hub-stage-body .r2-charts-grid,
+.dd-hub-stage-body .p2-charts-grid,
+.dd-hub-stage-body .sd2-charts-grid {
+    margin-top: 12px !important;
+}
+
+/* Proportion chart & table heights cleanly so everything fits cleanly without excess scrolling */
+.dd-hub-stage-body [id$="-chart"] {
+    height: 270px !important;
+}
+
+.dd-hub-stage-body .p1-table-wrap,
+.dd-hub-stage-body .cf-table-wrap,
+.dd-hub-stage-body .r2-table-wrap,
+.dd-hub-stage-body .p2-table-wrap,
+.dd-hub-stage-body .sd2-table-wrap {
+    max-height: 300px !important;
+}
+
+.dd-hub-stage-loading {
+    padding: 48px 20px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.dd-hub-stage-error {
+    margin: 20px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 12.5px;
+}
+
+/* Remove extra workspace outer padding & keep Frappe blocks hidden ONLY while Hub is active */
+#page-Workspaces .layout-main-section.dd-hub-active-host {
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#page-Workspaces .layout-main-section.dd-hub-active-host > *:not(#dd-hub-root) {
+    display: none !important;
+}

@@ -24,10 +24,16 @@ add_to_apps_screen = [
 # ------------------
 
 # include js, css files in header of desk.html
-app_include_css = ["/assets/deenaj_dashboard/css/production_workspace.css"]
+app_include_css = [
+    "/assets/deenaj_dashboard/css/production_workspace.css",
+    "/assets/deenaj_dashboard/css/dashboard_hub.css",
+]
 app_include_js = [
     "/assets/deenaj_dashboard/js/echarts.min.js",
-    "/assets/deenaj_dashboard/js/production_workspace.js"
+    "/assets/deenaj_dashboard/js/production_workspace.js",
+    "/assets/deenaj_dashboard/js/sales_dashboard.js",
+    "/assets/deenaj_dashboard/js/sales_workspace.js",
+    "/assets/deenaj_dashboard/js/dashboard_hub.js",
 ]
 
 # include js, css files in header of web template
